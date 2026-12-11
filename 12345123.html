@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إلى حبيبتي اياتي ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;600&family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg-color: #1a0b12;
+    --gold: #d4af37;
+    --gold-light: #f3e5ab;
+    --text-main: #f5f0ed;
+    --text-muted: #b3a6a9;
+  }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    overflow-x: hidden;
+    background-image: 
+      radial-gradient(circle at 15% 50%, rgba(74, 24, 40, 0.4) 0%, transparent 50%),
+      radial-gradient(circle at 85% 30%, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+    background-attachment: fixed;
+  }
+
+  .scroll-container {
+    height: 100vh;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+  }
+  .scroll-container::-webkit-scrollbar { display: none; }
+
+  .section {
+    height: 100vh;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    text-align: center;
+  }
+
+  .side-nav {
+    position: fixed;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 100;
+  }
+  .side-nav .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.2);
+    border: 1px solid var(--gold);
+    transition: all 0.4s ease;
+  }
+  .side-nav .dot.active {
+    background-color: var(--gold);
+    box-shadow: 0 0 10px var(--gold);
+    transform: scale(1.3);
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+  .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  h1 {
+    font-family: 'Amiri', serif;
+    font-size: clamp(3rem, 10vw, 5rem);
+    color: var(--gold-light);
+    text-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+  .subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+  }
+  
+  /* 🔴 تم التصغير أكثر (220 عرض و 45 طول) */
+  .hero-image {
+    width: 80%;       
+    max-width: 220px; 
+    height: 45px;     
+    object-fit: cover; 
+    object-position: center;
+    border-radius: 8px; 
+    border: 2px solid var(--gold);
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.2);
+    margin-top: 10px;
+    background-color: #2a1a22;
+    display: block;
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--text-muted);
+    animation: bounce 2s infinite;
+  }
+  .scroll-indicator span { font-size: 0.9rem; margin-bottom: 5px; }
+  .scroll-indicator::after { content: '↓'; font-size: 1.5rem; color: var(--gold); }
+  @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(10px); } }
+
+  .letter-paper {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 20px;
+    padding: 40px 30px;
+    max-width: 650px;
+    width: 100%;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.5), inset 0 0 40px rgba(74, 24, 40, 0.5);
+    position: relative;
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+  .letter-paper::-webkit-scrollbar { display: none; }
+  .letter-paper { scrollbar-width: none; }
+
+  .letter-paper::before, .letter-paper::after {
+    content: ''; position: absolute; width: 30px; height: 30px; border: 2px solid var(--gold); transition: all 0.5s;
+  }
+  .letter-paper::before { top: 15px; right: 15px; border-bottom: none; border-left: none; }
+  .letter-paper::after { bottom: 15px; left: 15px; border-top: none; border-right: none; }
+
+  .letter-text {
+    font-family: 'Amiri', serif; font-size: 1.3rem; line-height: 2; color: var(--text-main); text-align: right; margin-bottom: 30px;
+  }
+  .signature {
+    font-family: 'Amiri', serif; font-size: 1.2rem; color: var(--gold); text-align: left; font-style: italic;
+  }
+
+  .final-message {
+    font-family: 'Amiri', serif; font-size: clamp(2rem, 6vw, 3rem); color: var(--gold-light); line-height: 1.6; text-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+  }
+
+  @media (max-width: 500px) {
+    .letter-paper { padding: 30px 20px; }
+    .letter-text { font-size: 1.15rem; }
+    .side-nav { right: 5px; }
+    .side-nav .dot { width: 8px; height: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="side-nav">
+  <div class="dot active"></div>
+  <div class="dot"></div>
+  <div class="dot"></div>
+</div>
+
+<div class="scroll-container">
+
+  <section class="section">
+    <div class="reveal">
+      <h1>إلى حبيبتي اياتي</h1>
+      <div class="subtitle">A Love Story</div>
+      
+      <img src="https://i.postimg.cc/CMbZf3Pb/Screenshot-20261205-005108.jpg" alt="صورتي" class="hero-image">
+      
+    </div>
+    <div class="scroll-indicator reveal">
+      <span>اسحبي للأسفل</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="letter-paper reveal">
+      <p class="letter-text">
+        حبيبتي اياتي يا روحي،<br><br>
+        
+        هايي المفاجأة حته اعوض عن التقصير الي صار مني هاي الفترة. وحبيبتي همينن هاي بمناسبة السنة الجديدة الراح تخلص، وهاي أول سنة نعيشها كلها سوية.<br><br>
+        
+        والسنة هاي من أحلى السنوات الي عشتها، والي مستحيل أعيش أحلى منها، لأن بيها أحلى إنسانه بحياتي.<br><br>
+        
+        ويا روحي حبيبتي، أحب أشكرج على وجودج بحياتي. وكل عام وإنتي بخير، وكل عام وإحنه سوية. وأحبج بكد الكون يا حبيبتي، وروحي إنتي، أعشقج أية.
+      </p>
+      <div class="signature">— مومياتج</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="reveal">
+      <div style="font-size: 3rem; margin-bottom: 20px;">✨</div>
+      <p class="final-message">
+        الله يحفظج الي يا عمري انتي
+      </p>
+      <div style="margin-top: 40px; color: var(--gold); font-size: 1.2rem; font-family: 'Amiri';">— مومياتج</div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  const observerOptions = { root: null, rootMargin: '0px', threshold: 0.3 };
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('active'); }
+    });
+  }, observerOptions);
+
+  document.querySelectorAll('.reveal').forEach(el => { observer.observe(el); });
+
+  const dots = document.querySelectorAll('.side-nav .dot');
+  const scrollContainer = document.querySelector('.scroll-container');
+
+  scrollContainer.addEventListener('scroll', () => {
+    let index = Math.round(scrollContainer.scrollTop / window.innerHeight);
+    dots.forEach((dot, i) => { dot.classList.toggle('active', i === index); });
+  });
+</script>
+
+</body>
+</html>
